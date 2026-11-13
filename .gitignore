@@ -18,3 +18,7 @@ powerbi/_backup_SemanticModel_antes/
 # não produto do trabalho. As análises derivadas ficam documentadas em docs/.
 Base e Materiais Auxiliares/
 Duvidas do Desafio.docx
+
+# Backups e exploracoes antigas (tema v1 revertido, projeto duplicado _2) --
+# nunca foram commitados; arquivados em 13/11 para nao sujar o repositorio.
+powerbi/_arquivo_2026-09/
