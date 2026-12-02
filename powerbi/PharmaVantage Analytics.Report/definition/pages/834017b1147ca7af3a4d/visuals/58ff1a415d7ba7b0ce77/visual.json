@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "58ff1a415d7ba7b0ce77",
   "position": {
     "x": 60,
     "y": 250,
-    "z": 5000,
-    "height": 400,
+    "z": 8000,
+    "height": 790,
     "width": 600,
-    "tabOrder": 5000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -114,6 +114,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Revenue Trend by Year'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

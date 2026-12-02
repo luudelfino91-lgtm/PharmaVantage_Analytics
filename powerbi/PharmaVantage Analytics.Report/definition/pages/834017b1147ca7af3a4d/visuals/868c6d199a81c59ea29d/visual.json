@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "868c6d199a81c59ea29d",
   "position": {
     "x": 680,
     "y": 250,
-    "z": 6000,
-    "height": 400,
+    "z": 10000,
+    "height": 790,
     "width": 600,
-    "tabOrder": 6000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -121,6 +121,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Plan vs. Actual by Therapeutic Group'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

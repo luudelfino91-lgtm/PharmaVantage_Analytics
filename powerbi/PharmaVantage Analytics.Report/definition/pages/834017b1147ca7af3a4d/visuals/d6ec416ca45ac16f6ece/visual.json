@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d6ec416ca45ac16f6ece",
   "position": {
     "x": 1300,
     "y": 250,
-    "z": 7000,
-    "height": 400,
+    "z": 11000,
+    "height": 220,
     "width": 560,
-    "tabOrder": 7000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "d_turno.nome_turno",
-              "nativeQueryRef": "nome_turno"
+              "nativeQueryRef": "Turno",
+              "displayName": "Turno"
             },
             {
               "field": {

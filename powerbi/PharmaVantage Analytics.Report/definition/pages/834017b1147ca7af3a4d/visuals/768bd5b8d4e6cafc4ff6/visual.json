@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "768bd5b8d4e6cafc4ff6",
   "position": {
     "x": 1340,
     "y": 16,
-    "z": 300,
+    "z": 2000,
     "height": 80,
     "width": 160,
-    "tabOrder": 300
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "slicer",

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "f_vendas.forma_pagamento",
-              "nativeQueryRef": "forma_pagamento"
+              "nativeQueryRef": "Forma de Pagamento",
+              "displayName": "Forma de Pagamento"
             },
             {
               "field": {

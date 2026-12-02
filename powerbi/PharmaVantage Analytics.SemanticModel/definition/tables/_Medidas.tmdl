@@ -620,17 +620,73 @@ table _Medidas
 		displayFolder: 03 · Metas
 		lineageTag: c70c4ceb-d5ae-4880-93e3-20b8af3eec49
 
-	measure 'Receita Líquida L.Y.' =
-			
-			
-			CALCULATE(
-			    [Receita Líquida],
-			    SAMEPERIODLASTYEAR(d_calendario[data])
-			)
+	/// Duplicava a lógica de 'Receita AA' (mesmo CALCULATE + SAMEPERIODLASTYEAR) sob outro nome e sem formatString — por isso o cartão que a usa (página '01 · Descritiva') exibia número genérico em vez de moeda. Agora delega para 'Receita AA' como fonte única de verdade e usa o formatString padrão de moeda do modelo.
+	measure 'Receita Líquida L.Y.' = [Receita AA]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00
 		displayFolder: 01 · Base
 		lineageTag: 88806713-fc38-46af-a0b6-7d310a25e574
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+	/// Lógica de status (bom/abaixo) para a barra de destaque (accent bar) do cartão 'Atingimento de Receita' (página 03 · Comparativa) e, por delegação, do cartão 'Target Variance %' (Page 1). Mesma polaridade de '% Atingimento Meta': abaixo de 100% é "Abaixo" (mapear para vermelho #E2585A); a partir de 100% é "No Alvo" (mapear para dourado #F4D03F). Sem meta definida no contexto retorna "Sem Meta". Usar em Formatação condicional > Cor > Formatar por > Valor do campo.
+	measure 'Status Atingimento de Receita' =
+			VAR _Atingimento = [% Atingimento Meta]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Atingimento ), "Sem Meta",
+			        _Atingimento >= 1, "No Alvo",
+			        "Abaixo"
+			    )
+		displayFolder: 03 · Metas
+		lineageTag: 362af4be-fd4f-4707-8401-13180cf476ff
+
+	/// Status da barra de destaque do cartão 'Target Variance %' (Page 1 · capa). '% Desvio da Meta' é apenas '% Atingimento Meta' - 1, logo tem exatamente o mesmo sinal: delega para 'Status Atingimento de Receita' em vez de duplicar o SWITCH.
+	measure 'Status Target Variance %' = [Status Atingimento de Receita]
+		displayFolder: 03 · Metas
+		lineageTag: 5cbb477b-baa4-42fb-9746-3ef2a3d0ce3f
+
+	/// Lógica de status para a barra de destaque dos cartões 'Taxa de Sucesso Mensal' e 'Meses Batidos' (página 03 · Comparativa). Limiar de 50%: menos da metade dos meses avaliados com meta batida é "Abaixo" (vermelho); a partir da metade é "No Alvo" (dourado). Nenhum mês com meta definida no contexto retorna "Sem Dados".
+	measure 'Status Taxa de Sucesso Mensal' =
+			VAR _Taxa = [Taxa de Sucesso Mensal]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Taxa ), "Sem Dados",
+			        _Taxa >= 0.5, "No Alvo",
+			        "Abaixo"
+			    )
+		displayFolder: 03 · Metas
+		lineageTag: 52d686d3-3f60-4fd0-9d00-e6e69c16fec9
+
+	/// 'Meses Batidos' é uma contagem absoluta (ex.: 31) sem noção embutida de bom/ruim — o julgamento depende do total de meses avaliados no contexto, que é exatamente o que 'Taxa de Sucesso Mensal' já calcula. Delega para 'Status Taxa de Sucesso Mensal' em vez de duplicar o limiar de 50%.
+	measure 'Status Meses Batidos' = [Status Taxa de Sucesso Mensal]
+		displayFolder: 03 · Metas
+		lineageTag: 8b571b30-b7b9-44a3-ad50-ba4201a68e64
+
+	/// Status da barra de destaque do cartão 'Gap Acumulado da Meta' (página 03 · Comparativa, medida base 'Gap da Meta'). Gap negativo (realizado abaixo da meta, somado no contexto visível) é "Abaixo"; gap zero ou positivo é "No Alvo". Medida base em branco (sem meta definida no contexto) retorna "Sem Meta".
+	measure 'Status Gap Acumulado da Meta' =
+			VAR _Gap = [Gap da Meta]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Gap ), "Sem Meta",
+			        _Gap >= 0, "No Alvo",
+			        "Abaixo"
+			    )
+		displayFolder: 03 · Metas
+		lineageTag: 6d6c9aac-01e6-4654-a2cc-90158ed6d58a
+
+	/// Status da barra de destaque do cartão 'Aderência Meta ↔ Realizado' (página 03 · Comparativa). POLARIDADE INVERTIDA DE PROPÓSITO: esta é a medida por trás d'A DESCOBERTA CENTRAL do projeto — a meta mensal é estatisticamente indistinguível do realizado do mês anterior com ruído. Valor ALTO aqui não é bom: a partir de 95% a meta está apenas ecoando o realizado em vez de desafiar a operação, e esse é o estado "Abaixo" (vermelho, alerta de governança). Abaixo de 95% indica variância genuína entre meta e realizado, ou seja "No Alvo" (dourado). Mesmo limiar de 95% já documentado na medida-base.
+	measure 'Status Aderência Meta ↔ Realizado' =
+			VAR _Aderencia = [Aderência da Meta ao Realizado]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Aderencia ), "Sem Dados",
+			        _Aderencia >= 0.95, "Abaixo",
+			        "No Alvo"
+			    )
+		displayFolder: 03 · Metas
+		lineageTag: 2025842a-4f5a-4ff8-9d2d-f4268e318306
 
 	/// Participação do item no total visível (respeita slicers, ignora o recorte do próprio visual). Usado para medir DESLOCAMENTO DE MIX: Sistema Respiratório saiu de 22,0% da receita em 2014 para 36,9% em 2019.
 	measure '% da Receita Total' =
@@ -640,6 +696,7 @@ table _Medidas
 			    DIVIDE ( _Item, _Total )
 		formatString: 0.0%
 		displayFolder: 02 · KPIs
+		lineageTag: b2ee573c-7a3b-4c26-a5c8-08e0c6cf75be
 
 	/// Margem média do conjunto visível, usada como linha de base para comparar item a item. Serve de benchmark para 'Lucro Perdido vs. Média da Casa'. Valor global da base: 29,0%.
 	measure 'Margem Média da Casa' =
@@ -649,6 +706,7 @@ table _Medidas
 			    DIVIDE ( _Lucro, _Receita )
 		formatString: 0.0%
 		displayFolder: 02 · KPIs
+		lineageTag: aef9bfbc-9f04-4bd7-884f-31f25e76b01a
 
 	/// QUANTO CUSTA a margem abaixo da média, em reais. Receita do item x (margem média da casa - margem do item), só quando o item está ABAIXO da média. Formoterol 12mcg + Budesonida 200mcg somam ~R$ 37,5 mil - 5,6% do lucro total da série.
 	measure 'Lucro Perdido vs. Média da Casa' =
@@ -660,6 +718,7 @@ table _Medidas
 			    IF ( _Gap > 0, _Receita * _Gap, BLANK () )
 		formatString: "R$"\ #,0.00;-"R$"\ #,0.00
 		displayFolder: 07 · Produto
+		lineageTag: 8e4b1451-e294-4898-98d7-e1bee90e6f0d
 
 	/// Soma, produto a produto, o lucro que deixou de existir por margem abaixo da média da casa. Agrega corretamente em qualquer nível (SUMX sobre produtos), ao contrário da versão linha a linha. Valor global: R$ 75.359 (11,2% do lucro total), concentrado em 15 dos 33 produtos - só Formoterol 12mcg e Budesonida 200mcg respondem por R$ 37.508 disso.
 	measure 'Lucro Perdido Total (produtos)' =
@@ -674,6 +733,7 @@ table _Medidas
 			    )
 		formatString: "R$"\ #,0.00;-"R$"\ #,0.00
 		displayFolder: 07 · Produto
+		lineageTag: 233a73bf-5fd3-4ce5-81ae-aeb82828439a
 
 	column _
 		lineageTag: 8187144f-93fd-44d4-abed-72541ee33f9e

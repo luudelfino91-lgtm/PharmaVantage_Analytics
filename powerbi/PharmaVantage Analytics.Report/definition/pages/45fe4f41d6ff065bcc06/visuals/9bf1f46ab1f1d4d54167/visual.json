@@ -5,7 +5,7 @@
     "x": 60,
     "y": 830,
     "z": 4000,
-    "height": 230,
+    "height": 220,
     "width": 1310,
     "tabOrder": 4000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "d_produto.nome_produto",
-              "nativeQueryRef": "nome_produto"
+              "nativeQueryRef": "Produto",
+              "displayName": "Produto"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "d_produto.grupo_terapeutico",
-              "nativeQueryRef": "grupo_terapeutico"
+              "nativeQueryRef": "Grupo Terapêutico",
+              "displayName": "Grupo Terapêutico"
             },
             {
               "field": {
