@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "f0caso00000000000000",
+    "f1visaogeral00000001",
+    "f2margemmix000000002",
+    "f3operacao0000000003",
+    "f4vendasdesconto0004"
+  ],
+  "activePageName": "f0caso00000000000000"
+}

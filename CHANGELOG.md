@@ -1,7 +1,37 @@
 # Changelog
 
-Todas as mudanças relevantes do projeto Farma Xperiun / PharmaVantage Analytics, por fase de
+Todas as mudanças relevantes do projeto Pharma Vantage, por fase de
 entrega. Formato livre, em português, alinhado ao histórico real de commits.
+
+## [Pharma Vantage · v5] — 2026-12-10
+
+### Adicionado
+- `powerbi/PharmaVantage v5/Pharma Vantage.pbip`: o relatório final, apresentado como case.
+  - A página de abertura **O caso** cabe numa tela 16:9 sem rolagem. Ela traz o logo e as 8 queixas da diretoria, e cada queixa vem com a resposta, o número e um gráfico que a comprova.
+  - Depois vêm 4 páginas de acompanhamento: Visão geral, Margem e mix, Operação e compras, e Vendas e descontos.
+- Medidas DAX na pasta `09 · Storytelling`:
+  - títulos que dizem a conclusão (`Título · X`);
+  - cores de foco (`Cor · X`);
+  - a ponte de margem (tabela `Ponte Margem`, com efeito mix e efeito preço e custo).
+- Coluna `d_periodo[Mês Ref]` para dar ao gráfico mensal um eixo contínuo, sem rolagem.
+- `_dev/gerar_acompanhamento.py`, que gera as páginas em PBIR a partir de código (padrão Panorama Consórcio).
+- `docs/img/01-o-caso.png`, com a captura da página de abertura.
+- Relatório publicado na web: https://app.powerbi.com/view?r=eyJrIjoiYTc0NjU4NTgtNGEzZC00NmQ5LWIwNmEtYzg5ZDhmYmQzZTYwIiwidCI6Ijc4NzA1NDBkLTMzZTEtNDlhZC04OTFjLTY1ZjY5YzA4ZjNjYiJ9
+
+### Alterado
+- Paleta da marca Pharma Vantage, derivada do logo e validada para daltonismo e contraste:
+  - Navy `#0B2545`;
+  - Teal `#139A8C` para o foco;
+  - Âmbar `#D27A2C` para o que puxa para baixo;
+  - Sálvia `#C3CEC9` para o contexto.
+- Interação padrão do relatório: o clique filtra os outros visuais, em vez de só realçar.
+- Números recalculados no banco. A auditoria anterior trazia imprecisões, agora corrigidas:
+  - o mix explica 80% da queda de margem (era 67%);
+  - o atingimento de 2019 é 92,8%;
+  - os antiasmáticos caem no inverno.
+
+### Removido do relatório
+- As páginas de diagnóstico da versão anterior (Descritiva, Comparativa, Hipóteses, Cenários). Elas continuam em `powerbi/PharmaVantage Analytics.pbip`.
 
 ## [Identidade v2] — 2026-08-30
 

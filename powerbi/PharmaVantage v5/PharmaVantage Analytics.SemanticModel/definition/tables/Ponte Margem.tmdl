@@ -1,0 +1,24 @@
+/// Etapas da ponte de margem para o gráfico de cascata nativo. Tabela desconectada (DATATABLE), sem relações.
+table 'Ponte Margem'
+	lineageTag: a2e7c7f7-462b-4ff7-b37e-ed76c37f3336
+
+	column Etapa
+		dataType: string
+		lineageTag: 6e2d23ea-d2e2-4e27-b379-92deef4360b7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Etapa]
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 27d1a588-c11f-48fa-acfb-663224e9915e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordem]
+
+	partition 'Ponte Margem' = calculated
+		mode: import
+		source = DATATABLE ( "Etapa", STRING, "Ordem", INTEGER, { { "Mix de produtos", 1 }, { "Preço e custo", 2 } } )
+

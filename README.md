@@ -1,26 +1,54 @@
-# Farma Xperiun · Do dado bruto à decisão de negócio
+# Pharma Vantage · O que a diretoria perguntou e o que os dados mostraram
 
-**Pipeline analítico ponta a ponta para uma farmácia de bairro com seis anos de operação e nenhuma resposta sobre si mesma.**
+**Case de análise de margem e operação de uma farmácia com seis anos de vendas: oito queixas da diretoria, oito respostas com número e gráfico, e um painel de acompanhamento em Power BI.**
 
-`SQL Server` · `T-SQL` · `Python` · `Power BI` · `DAX` · `Modelagem Dimensional`
+`SQL Server` · `T-SQL` · `Python` · `Power BI` · `DAX` · `PBIR/TMDL` · `Modelagem Dimensional`
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Lucas_Delfino-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucasdelfino-/)
+
+🖥️ **Relatório publicado:** [abrir no Power BI](https://app.powerbi.com/view?r=eyJrIjoiYTc0NjU4NTgtNGEzZC00NmQ5LWIwNmEtYzg5ZDhmYmQzZTYwIiwidCI6Ijc4NzA1NDBkLTMzZTEtNDlhZC04OTFjLTY1ZjY5YzA4ZjNjYiJ9)
+
+![O caso: as oito queixas da diretoria e as respostas](docs/img/01-o-caso.png)
 
 ---
 
 ## O problema
 
-Toda farmácia vende. Poucas sabem o que vendem de verdade.
+A Pharma Vantage operou seis anos, registrou **85.407 vendas** (02/01/2014 a 08/10/2019) e acumulou **R$ 2,31 milhões de receita**, com metas mensais, um catálogo de 33 medicamentos e oito fornecedores. A diretoria chegou com oito queixas, e nenhuma tinha resposta:
 
-A Farma Xperiun operou seis anos, registrou **85.407 vendas** e acumulou **R$ 2,31 milhões de receita** — com um sistema de metas mensais, um catálogo de 33 medicamentos e oito fornecedores. E ainda assim a direção não sabia responder perguntas básicas do próprio negócio:
+| # | Queixa da diretoria | Resposta | O número |
+|---|---|---|---|
+| 1 | "Não sabemos o que sustenta o lucro." | A margem caiu 0,61 pp de 2014 a 2019, e 0,49 pp disso é mudança de mix: o Respiratório ganhou peso. | **80%** da queda vem do mix |
+| 2 | "O turno da noite vende menos?" | Vende menos no total porque tem 4 horas, mas é o turno que mais vende por hora aberta. | **R$ 88,96/h** (manhã R$ 79,70, tarde R$ 74,29) |
+| 3 | "Quando vemos a meta, o mês já acabou." | 97,5% da meta em 69 meses: 31 meses batidos, faltaram R$ 59.698. Só 2017 fechou o ano na meta. | **97,5%** |
+| 4 | "Outubro é alergia? É o Outubro Rosa?" | Nenhum dos dois. Outubro rende 22% acima da média, puxado por analgésicos (1,46) e antiasmáticos (1,42). Os antialérgicos caem (0,73). | **+22%** |
+| 5 | "O desconto está corroendo a margem?" | Não. O desconto médio fica em cerca de 1% em todas as formas de pagamento (0,95% a 1,06%) e turnos. | **1,01%** |
+| 6 | "Comprar é um malabarismo constante." | Medley e EMS somam 42,6% da receita e nenhum produto tem segunda fonte. | **42,6%** em dois fornecedores |
+| 7 | "A receita caiu. Estávamos fechando?" | Não. De janeiro a setembro de 2019 a farmácia teve o melhor ritmo da série. Parou o registro, não a venda. | **R$ 1.195,97/dia** |
+| 8 | "Fim de semana muda o resultado?" | Pouco: R$ 1.129,05 por dia no fim de semana contra R$ 1.108,24 no dia útil. Não explica a meta (r = −0,15). | **R$ 1.129,05/dia** |
 
-- Quais produtos sustentam o lucro, e quais só ocupam prateleira?
-- O turno da noite vende mais ou menos que o da manhã?
-- A meta foi batida — ou o mês fechou no vermelho?
-- Por que outubro é sempre forte?
-- O que aconteceu no fim de 2019, quando as metas zeraram?
+Todos os números foram recalculados direto no banco antes de entrar no relatório.
 
-Este projeto responde as cinco. **Quatro das respostas contrariam o que a direção acreditava.**
+---
+
+## A entrega: o relatório em 5 páginas
+
+O Power BI fica para **acompanhamento**, não para diagnóstico. A primeira página apresenta o caso em uma tela só; as outras quatro são o painel que a diretoria usa no dia a dia.
+
+| Página | O que responde |
+|---|---|
+| **O caso** | As oito queixas, a resposta de cada uma e o gráfico que a comprova, numa tela 16:9 sem rolagem |
+| **Visão geral** | Receita, margem e meta do período, com título que já diz a conclusão |
+| **Margem e mix** | A ponte de margem (mix × preço e custo), a margem por grupo e os produtos onde a margem escapa |
+| **Operação e compras** | Receita por hora e turno, simulador de hora extra, sazonalidade por categoria e risco por fornecedor |
+| **Vendas e descontos** | Forma de pagamento, desconto e ticket por turno, volume × margem e meta de quantidade |
+
+Padrões aplicados em todas as páginas:
+
+- **Título que é a mensagem.** Medidas DAX `Título · X` escrevem a conclusão com o número do recorte atual.
+- **Uma cor de foco.** Medidas `Cor · X` pintam de teal só o que responde à pergunta; o resto fica em cinza de contexto, e o âmbar marca o que puxa para baixo.
+- **O clique sempre filtra.** O relatório está configurado para filtrar os outros visuais, nunca só realçar.
+- **Paleta da marca** (Navy `#0B2545`, Teal `#139A8C`, Âmbar `#D27A2C`, Sálvia `#C3CEC9`), validada para daltonismo e contraste.
 
 ---
 
@@ -30,9 +58,9 @@ A maior parte dos trabalhos de análise confirma o que o cliente já suspeitava.
 
 | Hipótese de partida | Veredito | O que os dados mostraram |
 |---|---|---|
-| Seis anos de crescimento implacável | ❌ **Refutada** | Nenhum ano com meta batida. E a meta seguia o resultado, não o contrário |
+| Seis anos de crescimento implacável | ❌ **Refutada** | Só 2017 fechou o ano na meta (100,0%). E a meta seguia o resultado, não o contrário |
 | O negócio encerrou no fim de 2019 | ❌ **Refutada** | Receita por dia saudável até o último registro — parou a captura, não a operação |
-| A noite é o turno mais fraco | ❌ **Refutada** | Lidera em receita, lucro e fluxo por hora de operação |
+| A noite é o turno mais fraco | ❌ **Refutada** | Tem o menor total (4 horas), mas lidera em receita por hora aberta: R$ 88,96 |
 | A Neo Química é o gargalo logístico | ✅ **Confirmada** | E dimensionada em reais — mas a concentração na Medley é o risco maior |
 | Outubro é alergia de primavera ou Outubro Rosa | ❌ **Ambas refutadas** | Os antialérgicos *caem* em outubro. O motor são analgésicos e antiasmáticos |
 
@@ -47,8 +75,8 @@ Cada query do projeto carrega, no próprio código, a **hipótese registrada ant
 Escrever a hipótese antes é o que separa análise de justificativa. Sem esse registro, qualquer resultado vira confirmação retroativa de alguma coisa.
 
 Essa mesma disciplina foi aplicada de novo, numa segunda rodada: as **19 hipóteses levantadas
-de viva voz pela diretoria** no áudio do Datacast e as **12 hipóteses próprias** levantadas
-sem roteiro foram auditadas uma a uma contra o banco — ver [Fase 3](#fase-3--auditoria-das-hipóteses-do-datacast-e-cenários-ocultos).
+de viva voz pela diretoria** no áudio da reunião com a diretoria e as **12 hipóteses próprias** levantadas
+sem roteiro foram auditadas uma a uma contra o banco — ver [Fase 3](#fase-3--auditoria-das-hipóteses-da-diretoria-e-cenários-ocultos).
 
 ---
 
@@ -56,13 +84,13 @@ sem roteiro foram auditadas uma a uma contra o banco — ver [Fase 3](#fase-3--a
 
 ```mermaid
 flowchart LR
-    A["🎙️ Transcrição<br/>do Datacast"] --> B["📋 business_context.md<br/>8 dores mapeadas"]
+    A["🎙️ Transcrição<br/>da reunião"] --> B["📋 business_context.md<br/>8 dores mapeadas"]
     B --> C["🐍 run_sql_server.py<br/>5 queries T-SQL"]
     D[("🗄️ SQL Server<br/>farma_xperiun<br/>star schema")] --> C
     C --> E["📊 insights_iniciais.md<br/>resultados + leitura"]
     C -.validação.-> F["✔️ validate_sqlite.py<br/>reconcilia totais"]
     E --> G["⭐ star_schema.md<br/>+ dax_measures.txt"]
-    G --> H["🖥️ .pbip · 6 páginas"]
+    G --> H["🖥️ .pbip · O caso + 4 páginas"]
     E --> I["📈 executive_summary.md<br/>6 slides"]
     F -.auditoria.-> J["🔍 auditoria_hipoteses.md<br/>19+12 hipóteses"]
     J --> H
@@ -86,20 +114,23 @@ O fluxo tem uma regra: **nada avança sem a etapa anterior.** Nenhuma query foi 
 │   ├── run_sql_server.py            Entregável oficial · T-SQL via pyodbc + Windows Auth
 │   └── validate_sqlite.py           Harness de validação · reconcilia contra o gabarito
 ├── powerbi/
-│   ├── PharmaVantage Analytics.pbip         Projeto Power BI (PBIP)
-│   ├── PharmaVantage Analytics.Report/      6 páginas, definição em PBIR
-│   ├── PharmaVantage Analytics.SemanticModel/   Modelo tabular, TMDL, 50+ medidas DAX
+│   ├── PharmaVantage v5/                    ★ Entrega final: Pharma Vantage.pbip (O caso + 4 páginas)
+│   │   ├── PharmaVantage Analytics.Report/      Páginas em PBIR
+│   │   ├── PharmaVantage Analytics.SemanticModel/   Modelo TMDL, medidas de título e cor
+│   │   └── _dev/gerar_acompanhamento.py     Gera as páginas em PBIR a partir de código
+│   ├── PharmaVantage Analytics.pbip         Versão anterior (6 páginas de diagnóstico)
 │   ├── star_schema.md               Modelo dimensional, cardinalidades e direções de filtro
 │   ├── dax_measures.txt             Medidas em 8 pastas, VAR em todo cálculo composto
 │   └── mockup_dashboard.html        Mockup navegável, precursor do .pbip
 ├── presentation/
 │   └── executive_summary.md         Roteiro de 6 slides, sem jargão técnico
+├── docs/img/                        Captura da página O caso
 ├── CHANGELOG.md                     Histórico de versões do projeto
 └── README.md
 ```
 
-🖥️ **Relatório completo (6 páginas, `.pbip`):** ver `powerbi/`
-🔍 **Auditoria das hipóteses (HTML):** [Farma Xperiun sob Auditoria](https://claude.ai/code/artifact/3c747f2d-8622-4694-bf4e-c47c5257a889)
+🖥️ **Relatório (5 páginas, `.pbip`):** ver `powerbi/PharmaVantage v5/`
+🔍 **Auditoria das hipóteses (HTML):** [Auditoria das hipóteses](https://claude.ai/code/artifact/3c747f2d-8622-4694-bf4e-c47c5257a889)
 🗺️ **Cenários ocultos (HTML):** [Cenários Ocultos](https://claude.ai/code/artifact/9f0a39b6-b30f-4b78-bc6a-38218ffa4670)
 🖼️ **Mockup original (3 telas):** [3 telas do dashboard](https://claude.ai/code/artifact/0762d509-2d8f-43f4-9d2a-d567d401b5e2)
 
@@ -160,31 +191,31 @@ Uma query pode estar sintaticamente perfeita e semanticamente errada — um `JOI
 
 ### 5. Limitação exposta é limitação tratada
 
-Nesta base os antialérgicos têm **pico no inverno** e os antiasmáticos **caem no inverno** — o inverso da expectativa clínica e da própria orientação da documentação do desafio.
+Nesta base os antialérgicos têm **pico no inverno** e os antiasmáticos **caem no inverno** — o inverso da expectativa clínica e da própria orientação da documentação da base.
 
 Isso podia ter virado uma nota de rodapé. Virou um alerta em tarja âmbar no meio da tela de diagnóstico e um item com prazo no plano de ação. Uma limitação escondida vira decisão errada; exposta, vira pergunta para o negócio.
 
 ---
 
-## Fase 3 — Auditoria das hipóteses do Datacast e cenários ocultos
+## Fase 3 — Auditoria das hipóteses da diretoria e cenários ocultos
 
-A diretoria registrou 19 hipóteses de viva voz no áudio do Datacast (crescimento
+A diretoria registrou 19 hipóteses de viva voz no áudio da reunião com a diretoria (crescimento
 implacável, geografia dos fornecedores, o "mistério" de 2019, sazonalidade de outubro,
 entre outras). Cada uma foi auditada contra o banco, com veredito de **Confirmada /
 Refutada / Parcial / Não verificável** — nenhuma aceita por autoridade de quem falou.
 
 Em paralelo, uma segunda rodada sem roteiro (`docs/cenarios_ocultos.md`) testou mais 14
-hipóteses próprias e chegou ao achado mais relevante do projeto: **67% da queda de margem
-de 2014 a 2019 vem de mudança no mix de produtos** (migração para categorias controladas,
+hipóteses próprias e chegou ao achado mais relevante do projeto: **80% da queda de margem
+de 2014 a 2019 vem de mudança no mix de produtos** (0,49 de 0,61 pp, por categoria) (migração para categorias controladas,
 que têm margem estruturalmente menor por regulação de preço) — não de erosão de
 preço/custo nem de desconto agressivo, como a intuição sugeriria.
 
 Isso virou entrega formal em duas frentes:
 
-- **`docs/auditoria_hipoteses.md`** — as 19 hipóteses do Datacast + 12 hipóteses próprias
+- **`docs/auditoria_hipoteses.md`** — as 19 hipóteses da diretoria + 12 hipóteses próprias
   (7 confirmadas, 5 refutadas) + respostas às perguntas do briefing (`Solicitação.txt`) +
   ranking de impacto + 8 recomendações aplicáveis.
-- **Duas páginas novas no `.pbip`:** *04 · Hipóteses do Datacast* (veredito visual das
+- **Duas páginas na versão anterior do `.pbip`:** *04 · Hipóteses da diretoria* (veredito visual das
   hipóteses com maior carga de dado) e *05 · Cenários & Impacto* (o efeito-mix de margem,
   lucro perdido por produto abaixo da média da casa, e o gap de margem da Cimed vs.
   benchmark), sustentadas por 4 medidas DAX novas (`% da Receita Total`, `Margem Média da
@@ -208,7 +239,7 @@ python scripts/run_sql_server.py
 # Instância nomeada
 python scripts/run_sql_server.py --server "localhost\SQLEXPRESS"
 
-# Validar a lógica sem SQL Server, contra a base SQLite do desafio
+# Validar a lógica sem SQL Server, contra a base SQLite
 python scripts/validate_sqlite.py
 ```
 
@@ -250,10 +281,9 @@ O varejo farmacêutico tem quatro tensões estruturais. O modelo endereça as qu
 - **Metas de out/nov/dez de 2019 estão zeradas** por característica da base. Meta zero é ausência de meta, não meta baixa — os três meses saem do cálculo de atingimento.
 - **A sazonalidade invertida** de antialérgicos e antiasmáticos é reportada como achado a validar, nunca como recomendação de compra.
 - **O que interrompeu o registro em outubro de 2019** não é respondível pelos dados. A análise mostra que a operação estava saudável no último dia; a causa da interrupção está fora da base.
-- **Os materiais brutos do desafio** (áudio do Datacast, planilha original, banco SQLite, transcrição, dúvidas da diretoria) não fazem parte deste repositório — são insumo do curso, não produto do trabalho. Toda análise derivada deles está documentada em `docs/`.
+- **Os materiais brutos** (áudio da reunião com a diretoria, planilha original, banco SQLite, transcrição) não fazem parte deste repositório. Toda análise derivada deles está documentada em `docs/`.
 
 ---
 
 **Autor:** Lucas Delfino — [linkedin.com/in/lucasdelfino-](https://www.linkedin.com/in/lucasdelfino-/)
 
-*Data Challenge · MBA em Data Analytics · Xperiun*
